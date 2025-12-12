@@ -54,24 +54,37 @@ void pattern_color_wipe_high() {
   delay(FRAME_DELAY);
 }
 
-// Pattern 2: Alternating dots (Low Brightness)
-void pattern_dots_low() {
+void pattern_color_dual_high() {
   // Set the global brightness
-  FastLED.setBrightness(BRIGHTNESS_LOW);
+  FastLED.setBrightness(BRIGHTNESS_HIGH);
 
-  // Clear the array (turn all LEDs off)
-  fill_solid(leds, NUM_LEDS, CRGB::Black);
+  // The hue is based on a slow counter
+  static uint8_t gHue = 0;
+  gHue++;
 
-  // Turn on two specific LEDs
-  // The dot position moves slowly down the strip
-  int dotPosition = beatsin8(10, 0, NUM_LEDS - 1); // 10 BPM, range 0 to NUM_LEDS-1
+  // Fill the entire strip with a solid, changing color
+  for(int i = 0 ; i<NUM_LEDS/2;  i++)
+  {
+    leds[i] = CHSV(gHue, 255, 255);
+    leds[i+(NUM_LEDS /2)] = CHSV(gHue+125, 255, 255) ; 
+  }
 
-  // Set the primary dot to a bright color (Red/Orange)
-  leds[dotPosition] = CHSV(HUE_RED + 30, 255, 255);
+  // Send the data to the LEDs
+  FastLED.show();
+  delay(FRAME_DELAY);
+}
 
-  // Set a second, mirrored dot
-  int secondDot = (NUM_LEDS - 1) - dotPosition;
-  leds[secondDot] = CHSV(HUE_BLUE, 255, 255);
+// Pattern 2: Alternating dots (Low Brightness)
+void pattern_FirePlace_High() {
+  // Set the global brightness
+  FastLED.setBrightness(BRIGHTNESS_HIGH);
+
+  // The hue is based on a slow counter
+  static uint8_t gHue = 0;
+  gHue++;
+
+  // Fill the entire strip with a solid, changing color
+  
 
   // Send the data to the LEDs
   FastLED.show();
@@ -84,6 +97,7 @@ void loop() {
   // Check for input (Simulated Digital Input Change)
   if (digitalRead(4) == HIGH) { currentState = 1; } 
   else if (digitalRead(5) == HIGH) { currentState = 2; }
+  else if (digitalRead(6) == HIGH) { currentState = 3; }
   else { currentState = 0;}
   // --- Simulating a change every 5 seconds for demonstration ---
   /*static unsigned long lastChangeTime = 0;
@@ -103,6 +117,10 @@ void loop() {
 
     case 2:
       pattern_dots_low();
+      break;
+
+    case 3:
+      pattern_color_dual_high();
       break;
 
     default:
