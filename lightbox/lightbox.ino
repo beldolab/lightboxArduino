@@ -4,7 +4,7 @@
 
 // Define the number of LEDs and the pin they are connected to
 #define NUM_LEDS 12        // Total number of LEDs in your strip
-#define LED_PIN 4          // Digital pin the Data line (DIN) is connected to
+#define LED_PIN 6          // Digital pin the Data line (DIN) is connected to
 #define COLOR_ORDER GRB    // Or RGB, depends on your LED strip (common for NeoPixels)
 #define CHIPSET WS2812B    // Or APA102, etc., based on your strip type
 
@@ -82,6 +82,12 @@ void pattern_FirePlace_High() {
   // The hue is based on a slow counter
   static uint8_t gHue = 0;
   gHue++;
+  float noise;
+  for(int i = 0; i <NUM_LEDS; i++)
+  {
+    noise = inoise8(i, millis()+(i*3));
+    leds[i] = CHSV(noise/5, 255, 255);
+  }
 
   // Fill the entire strip with a solid, changing color
   
@@ -116,7 +122,7 @@ void loop() {
       break;
 
     case 2:
-      pattern_dots_low();
+      pattern_FirePlace_High();
       break;
 
     case 3:
