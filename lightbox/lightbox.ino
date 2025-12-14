@@ -3,7 +3,7 @@
 // --- Configuration ---
 
 //Choix du mode d'animation
-const int animChoice = 2; // 1 = Arc en ciel uni, 2 = Arc en ciel droite/gauche, 3 = Cheminée
+const int animChoice = 4; // 1 = Arc en ciel uni, 2 = Arc en ciel droite/gauche, 3 = Cheminée
 
 //Definitions des variables
 #define NUM_LEDS 12        // Nombre de leds total
@@ -94,6 +94,44 @@ void anim_fireplace()
   delay(FRAME_DELAY); //On attend le temps nécessaire pour recommencer une nouvelle boucle
 }
 
+void anim_klaus()
+{
+  FastLED.setBrightness(brightness); // Réglage de la luminosité
+
+  for(int i = 0; i <NUM_LEDS; i++) //On boucle sur la première moitiée du ruban led
+  {
+    float noise = inoise8(i, millis()-(i*300)); //bruit aléatoire décallé de i*100 ms par led en négatif (l'effet remonte le ruban)
+    if(i<3){
+      leds[i] = CHSV(noise/3+100, noise/2+125, noise/2+125);
+    }
+    else if(i<5){
+      leds[i] = CHSV(noise/8+125, noise/8+125, noise/8);
+    }
+    else if(i<6){
+      leds[i] = CHSV(noise/10+100, noise/10-150, noise/5+200);
+    }
+    /*else if(i<7){
+      leds[i] = CHSV(noise/10+225, noise/10+200, noise/5+200);
+    }*/
+    else if(i<8){
+      leds[i] = CHSV(35, 255, 255);
+    }
+    else if(i<11){
+      leds[i] = CHSV(noise/5-20, noise/5+200, noise/5+200);
+    }
+    else if(i<12){
+      leds[i] = CHSV(noise/5+10, noise/2+125, noise/2+125);
+    }
+  }
+    
+    //leds[i] = CHSV(noise/3-20, noise/2+125, noise);
+    
+
+  // On envoie l'information au bandeau Led pour qu'il affiche la bonne couleur
+  FastLED.show();
+  delay(FRAME_DELAY); //On attend le temps nécessaire pour recommencer une nouvelle boucle
+}
+
 // --- Boucle Principale ---
 void loop() {
   // En fonction du choix d'animation, lancer l'animation correspondante
@@ -108,6 +146,10 @@ void loop() {
 
     case 3:
       anim_fireplace();
+      break;
+
+    case 4:
+      anim_klaus();
       break;
 
     default:
